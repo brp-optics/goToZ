@@ -1,0 +1,27 @@
+import ij.gui.GenericDialog;
+import org.micromanager.Studio;
+import org.micromanager.internal.MMStudio;
+
+// Get the Micro-Manager Studio instance.
+// This took way too long to figure out.
+Studio mm = MMStudio.getInstance();
+
+// Prompt for target position
+GenericDialog gd = new GenericDialog("Enter Target Stage Position");
+gd.addNumericField("Z Position:", 0, 0);
+gd.showDialog();
+
+if (gd.wasOKed()) {
+    double zPos = gd.getNextNumber();
+	mm.logs().logMessage("goto_z: " + zPos + " micron stage position requested.");
+    
+	try {
+    	mm.getCMMCore().setPosition(zPos);
+    	mm.logs().logMessage("goto_z: Stage position set to " + zPos + " microns.");
+	} catch (Exception e) {
+    	// Log error if any
+    	mm.logs().showError(e);
+	}
+} else {
+	mm.logs().logMessage("User cancelled goto_z dialog.");
+}
