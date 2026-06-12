@@ -5,6 +5,6 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "marimo>=0.10.13",
+    "marimo>=0.23.0",
     "pycromanager>=1.0.1",
 ]
